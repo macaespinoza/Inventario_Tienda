@@ -1,0 +1,64 @@
+<h1>Base de Datos de Productos</h1>
+
+<div class="alert alert-info border-info">
+    <strong>[INFO]:</strong> Utiliza el formulario para registrar nuevos productos en el sistema de inventario.
+</div>
+
+<h2>Registrar Nuevo Producto</h2>
+<form action="/productos" method="POST">
+    <div class="row g-3">
+        <div class="col-md-4">
+            <input type="text" name="nombre" class="form-control" placeholder="▸ Nombre del producto" required>
+        </div>
+        <div class="col-md-4">
+            <input type="text" name="descripcion" class="form-control" placeholder="▸ Descripción" required>
+        </div>
+        <div class="col-md-3">
+            <input type="number" name="precio" class="form-control" placeholder="▸ Precio (CLP)" required>
+        </div>
+        <div class="col-md-1">
+            <button type="submit" class="btn w-100">
+                <span>+</span>
+            </button>
+        </div>
+    </div>
+</form>
+
+<h2 style="margin-top: 40px;">Inventario Registrado</h2>
+
+{{!-- MANEJO DE ERRORES --}}
+{{!-- Uso de estilos en línea para practicar --}}
+{{#if productos.length}}
+<div class="alert alert-success border-success"
+    style="background-color: rgba(0, 50, 0, 0.3); color: var(--terminal-green); border: 1px solid #00ff00; margin-bottom: 20px;">
+    <strong>[DATABASE]:</strong> {{productos.length}} producto(s) encontrado(s) en la base de datos.
+</div>
+
+<div class="productos-container">
+    <div class="row g-3">
+        {{#each productos as |producto|}}
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100">
+                <p style="margin-bottom: 15px;">
+                    <span style="color: #00ff00; font-size: 0.8rem;">[ID: {{producto.id}}]</span>
+                </p>
+                <p><strong>⬢ {{producto.nombre}}</strong></p>
+                <p style="color: #00cc00; font-size: 0.95rem;">{{producto.descripcion}}</p>
+                <p style="border-top: 1px dashed #00cc00; padding-top: 10px; margin-top: 10px;">
+                    <span style="color: #ffffff;">💲 Precio:</span> <strong
+                        style="color: #00ff00; font-size: 1.1rem;">${{producto.precio}} CLP</strong>
+                </p>
+            </div>
+        </div>
+        {{/each}}
+    </div>
+</div>
+{{else}}
+<div class="alert alert-warning border-warning"
+    style="background-color: rgba(50, 50, 0, 0.3); color: #ffff00; border: 1px dashed #ffff00; text-align: center; padding: 40px;">
+    <strong>[WARNING]:</strong> No hay productos registrados en la base de datos.
+    <br><br>
+    <span style="font-size: 0.9rem;">Utiliza el formulario superior para agregar el primer producto al
+        inventario.</span>
+</div>
+{{/if}}

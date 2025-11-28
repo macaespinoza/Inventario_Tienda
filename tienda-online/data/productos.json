@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1764363402014,
+        "nombre": "Cereal Chocapic",
+        "descripcion": "Delicioso cereal sabor a chocolate.",
+        "precio": 4000
+    },
+    {
+        "id": 1764363402015,
+        "nombre": "Leche Nido",
+        "descripcion": "Leche entera en polvo.",
+        "precio": 9000
+    },
+    {
+        "id": 1764363402016,
+        "nombre": "Bowl de cereales",
+        "descripcion": "Recipiente cerámico de 400ml.",
+        "precio": 2500
+    }
+]

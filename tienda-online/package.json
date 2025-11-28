@@ -1,0 +1,19 @@
+{
+  "name": "tienda-online",
+  "version": "1.0.0",
+  "description": "Aplicacion web para gestionar productos de una tienda",
+  "main": "app.js",
+  "author": "Maca Espinoza Gatica",
+  "license": "ISC",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "express-handlebars": "^7.1.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
