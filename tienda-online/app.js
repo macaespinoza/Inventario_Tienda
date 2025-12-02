@@ -7,6 +7,7 @@ const express = require("express")
 const exphbs = require("express-handlebars")
 const path = require("path")
 const { agregarProducto, listarProductos } = require("./productos")
+const { initDB } = require("./db")
 
 const app = express()
 const PORT = process.env.PORT || 3000
@@ -60,6 +61,20 @@ app.use((err, req, res, next) => {
 })
 
 // INICIO DEL SERVER
-app.listen(PORT, () => {
-    console.log(`Servidor corriendo en http://localhost:${PORT}`)
-})
+const startServer = async () => {
+    try {
+        // Inicializar base de datos
+        await initDB()
+        console.log("✓ Base de datos inicializada")
+
+        // Iniciar servidor
+        app.listen(PORT, () => {
+            console.log(`Servidor corriendo en http://localhost:${PORT}`)
+        })
+    } catch (error) {
+        console.error("Error al iniciar el servidor:", error)
+        process.exit(1)
+    }
+}
+
+startServer()
